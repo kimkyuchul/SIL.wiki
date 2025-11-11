@@ -1,4 +1,4 @@
-# Swift의 Async/Await 완전 정리
+# Meet async await in Swift 
 
 ## 비동기 프로그래밍의 문제점
 
@@ -695,40 +695,6 @@ extension NetworkService: URLSessionDownloadDelegate {
     }
 }
 ```
-
-**주의사항:**
-```swift
-// ❌ 잘못된 예시: nil 처리 안 함
-func peerManager(_ manager: PeerManager, received posts: [Post]) {
-    self.activeContinuation?.resume(returning: posts)
-    // nil 처리 안 하면 다음 호출 시 crash 가능!
-}
-
-// ❌ 잘못된 예시: 조건문으로 분기
-func peerManager(_ manager: PeerManager, received posts: [Post]) {
-    if someCondition {
-        self.activeContinuation?.resume(returning: posts)
-    }
-    // 일부 경로에서 resume 안 되면 영원히 suspend!
-}
-
-// ✅ 올바른 예시: 모든 경로에서 resume + nil
-func peerManager(_ manager: PeerManager, received posts: [Post]) {
-    if posts.isEmpty {
-        self.activeContinuation?.resume(throwing: CustomError.noPosts)
-    } else {
-        self.activeContinuation?.resume(returning: posts)
-    }
-    self.activeContinuation = nil  // 어느 경로든 nil 처리
-}
-```
-
-**핵심 체크리스트:**
-- [ ] Continuation을 프로퍼티로 저장
-- [ ] Resume 후 즉시 nil로 설정
-- [ ] 모든 delegate 메서드에서 resume 호출
-- [ ] Success/Failure 양쪽 모두 처리
-- [ ] Optional chaining (`?`) 사용으로 안전성 확보
 
 ---
 
