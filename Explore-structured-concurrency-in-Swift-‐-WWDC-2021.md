@@ -1147,15 +1147,3 @@ func manualCancellation() async throws -> [String: UIImage] {
 - Fork-join 패턴 지원 (작업 완료 대기)
 
 ---
-
-## 📌 한 줄 요약
-
-| 개념 | 핵심 |
-|------|------|
-| **협력적 취소** | `checkCancellation()` = 완전한 결과 보장, `isCancelled` = 부분 결과 (문서화 필수) |
-| **@Sendable** | Task 내부에서 외부 `var` 캡처 금지 → data race 컴파일 타임 방지 |
-| **값 반환 패턴** | Child는 값만 반환, Parent가 `for await`로 순차 수집 → 동시 접근 방지 |
-| **Actor 상속** | `Task {}`는 생성 위치의 Actor 상속, `Task.detached {}`는 독립적 |
-| **수동 취소** | Unstructured Task는 변수에 저장 → `.cancel()` 호출, `defer`로 정리 보장 |
-| **Task Tree** | Parent는 모든 Child 완료 후 종료, 취소는 트리 아래로 자동 전파 (ARC와 유사) |
-| **Group 취소** | 정상 종료 시 자동 취소 안 함, 에러 시에만 자동 취소 (fork-join 패턴) |
