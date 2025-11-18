@@ -1,4 +1,4 @@
-# WWDC 2021 - Explore structured concurrency in Swift
+# Explore structured concurrency in Swift
 
 ## 구조화된 프로그래밍 (Structured Programming)
 
