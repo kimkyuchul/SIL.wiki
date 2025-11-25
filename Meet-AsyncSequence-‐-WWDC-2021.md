@@ -343,7 +343,7 @@ AsyncStream을 생성하는 방법에는 **Continuation 방식**과 **Unfolding 
 
 ### 1. Continuation 방식
 
-외부 이벤트(Timer, 콜백 등)에서 값을 받아 스트림에 전달할 때 사용:
+외부 이벤트(Timer, 콜백 등)에서 값을 받아 스트림에 전달할 때 사용(Continuation을 직접 호출):
 
 ```swift
 let counter = AsyncStream<String> { continuation in
